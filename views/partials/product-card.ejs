@@ -1,0 +1,12 @@
+<div class="product-card">
+    <div class="card-img-placeholder" style="background-image: url('/assets/<%= product.image %>');"></div>
+    <div class="card-content">
+        <div class="card-header">
+            <span class="card-number"><%= product.id %></span>
+            <div class="card-icon"><i class="fas <%= product.icon %>"></i></div>
+        </div>
+        <h3 class="card-title"><%= product.title %></h3>
+        <p class="card-desc"><%= product.desc %></p>
+        <a href="#" class="card-link">VIEW MORE <i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>

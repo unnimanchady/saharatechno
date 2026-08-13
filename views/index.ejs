@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara Technology - Advanced Surveillance Solutions</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main>
+        <!-- PAGE PRELOADER -->
+        <div id="pagePreloader" class="page-preloader">
+            <div class="preloader-content">
+                <img src="/assets/sahara-techno.webp" alt="Sahara Logo" class="preloader-logo">
+                <div class="preloader-line-container">
+                    <div class="preloader-line"></div>
+                </div>
+                <div class="preloader-text">LOADING...</div>
+            </div>
+        </div>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <video class="hero-video desktop-hero" id="heroVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                <source src="/assets/saharatechno-video.mp4" type="video/mp4">
+            </video>
+            
+            <video class="hero-video mobile-hero" id="mobileHeroVideo" autoplay muted loop playsinline preload="auto" aria-label="Sahara Technology Mobile Video">
+                <source src="/assets/saharatechno-mob-video.mp4" type="video/mp4">
+            </video>
+        </section>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const desktopVideo = document.getElementById('heroVideo');
+                const mobileVideo = document.getElementById('mobileHeroVideo');
+                const preloader = document.getElementById('pagePreloader');
+
+                if (preloader) {
+                    const isMobile = window.innerWidth <= 768;
+                    const activeVideo = isMobile ? mobileVideo : desktopVideo;
+
+                    let isLoaded = false;
+                    function hidePreloader() {
+                        if (isLoaded) return;
+                        isLoaded = true;
+                        preloader.classList.add('hidden');
+                        setTimeout(() => {
+                            if(preloader.parentNode) preloader.style.display = 'none';
+                        }, 500);
+                    }
+
+                    if (activeVideo) {
+                        if (activeVideo.readyState >= 3) {
+                            hidePreloader();
+                        } else {
+                            activeVideo.addEventListener('loadeddata', function() {
+                                if (activeVideo.readyState >= 3) hidePreloader();
+                            });
+                            activeVideo.addEventListener('canplay', hidePreloader);
+                            activeVideo.addEventListener('playing', hidePreloader);
+                            activeVideo.addEventListener('error', hidePreloader);
+                        }
+                    } else {
+                        hidePreloader();
+                    }
+
+                    // Fallback timeout
+                    setTimeout(hidePreloader, 4000);
+                }
+            });
+        </script>
+
+        <!-- HERO FEATURE STRIP (DESKTOP ONLY) -->
+        <section class="hero-feature-strip">
+            <div class="container">
+                <div class="feature-strip-grid">
+                    <div class="strip-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="strip-content">
+                            <h4>Reliable Security</h4>
+                            <p>Advanced technology you can trust</p>
+                        </div>
+                    </div>
+                    <div class="strip-item">
+                        <i class="fas fa-brain"></i>
+                        <div class="strip-content">
+                            <h4>AI-Powered Analytics</h4>
+                            <p>Smart insights for better protection</p>
+                        </div>
+                    </div>
+                    <div class="strip-item">
+                        <i class="fas fa-clock"></i>
+                        <div class="strip-content">
+                            <h4>24/7 Monitoring</h4>
+                            <p>Round-the-clock monitoring & backup</p>
+                        </div>
+                    </div>
+                    <div class="strip-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div class="strip-content">
+                            <h4>Remote Access</h4>
+                            <p>View live and recorded footage from anywhere</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTIONS & PRODUCTS -->
+        <section class="solutions-products container section">
+            <h2 class="section-title">OUR SOLUTIONS & PRODUCTS</h2>
+            <div class="cards-grid">
+                <% 
+                const products = [
+                    { id: '01', title: 'CCTV & SURVEILLANCE', desc: 'High-definition cameras with advanced analytics for complete protection.', icon: 'fa-video', image: 'cctv_surveillance.png' },
+                    { id: '02', title: 'VIDEO RECORDERS', desc: 'Reliable NVR & DVR systems for secure recording and large-scale storage.', icon: 'fa-server', image: 'video_recorders.png' },
+                    { id: '03', title: 'ACCESS CONTROL', desc: 'Smart access control systems for enhanced safety and authorized entry.', icon: 'fa-id-badge', image: 'access_control.png' },
+                    { id: '04', title: 'NETWORK SOLUTIONS', desc: 'High-performance networking solutions for seamless connectivity.', icon: 'fa-network-wired', image: 'network_solutions.png' },
+                    { id: '05', title: 'AUDIO VISUAL', desc: 'Integrated AV solutions for meetings, conferences and digital experiences.', icon: 'fa-photo-video', image: 'audio_visual.png' },
+                    { id: '06', title: 'MAINTENANCE & SUPPORT', desc: '24/7 support for uninterrupted performance and peace of mind.', icon: 'fa-headset', image: 'maintenance_support.png' }
+                ];
+                products.forEach(p => { %>
+                    <%- include('partials/product-card', { product: p }) %>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- ABOUT US -->
+        <section class="about-us section bg-light">
+            <div class="container about-grid">
+                <div class="about-content">
+                    <div class="section-label">ABOUT US</div>
+                    <h2 class="section-title">Your Trusted ICT Partner in UAE</h2>
+                    <p>At Sahara Technology, we are more than just a system integrator — we are your trusted ICT partner, delivering tailored technology solutions that drive growth, efficiency, and innovation.</p>
+                    <p>Based in Abu Dhabi and Dubai, we specialize in IT infrastructure, security systems, networking, cloud solutions, audio-visual integration, and enterprise support.</p>
+                    <p>Our team combines deep industry knowledge with cutting-edge technology to create scalable, secure, and future-ready solutions. Whether it’s a complex infrastructure project, a surveillance system rollout, or a full-stack network design, we listen to your needs and deliver with precision.</p>
+                    <a href="#" class="btn btn-primary mt-4">LEARN MORE ABOUT US <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="about-image-wrapper">
+                    <img src="/assets/sahara-about-us.png" alt="Sahara Technology security and CCTV solutions in Abu Dhabi" class="about-image">
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-num">10+</div>
+                            <div class="stat-text">YEARS OF EXPERIENCE</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">500+</div>
+                            <div class="stat-text">PROJECTS DELIVERED</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">EXPERT</div>
+                            <div class="stat-text">PROFESSIONAL TEAM</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">24/7</div>
+                            <div class="stat-text">TECHNICAL SUPPORT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE US -->
+        <section class="why-choose-us container section">
+            <h2 class="section-title text-center">WHY CHOOSE SAHARA TECHNOLOGY?</h2>
+            <div class="features-list">
+                <div class="feature-block">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>EXPERIENCED TEAM</h4>
+                    <p>Certified professionals with industry expertise.</p>
+                </div>
+                <div class="feature-block">
+                    <i class="fas fa-certificate"></i>
+                    <h4>QUALITY ASSURANCE</h4>
+                    <p>Global-standard products and quality installation.</p>
+                </div>
+                <div class="feature-block">
+                    <i class="fas fa-cogs"></i>
+                    <h4>CUSTOMIZED SOLUTIONS</h4>
+                    <p>Tailored solutions designed for your unique needs.</p>
+                </div>
+                <div class="feature-block">
+                    <i class="fas fa-headset"></i>
+                    <h4>RELIABLE SUPPORT</h4>
+                    <p>Dedicated 24/7 support you can rely on.</p>
+                </div>
+                <div class="feature-block">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>PROVEN TRACK RECORD</h4>
+                    <p>Hundreds of satisfied clients across UAE and beyond.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-strip">
+            <div class="container cta-content">
+                <div class="cta-text">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <div class="cta-small">Have a project in mind?</div>
+                        <div class="cta-large">Let's build a safer future together.</div>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary">GET A FREE QUOTE <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- STICKY SOCIAL BAR -->
+        <div class="sticky-social-bar">
+            <a href="#" class="social-icon facebook" aria-label="Facebook" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-icon instagram" aria-label="Instagram" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon whatsapp" aria-label="WhatsApp" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </main>
+
+    <%- include('partials/footer') %>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>
