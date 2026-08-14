@@ -1,22 +1,24 @@
-const express = require('express');
-const path = require('path');
+name: Deploy Sahara Technology to EC2
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+on:
+  push:
+    branches:
+      - main
 
-// Set EJS as the templating engine
-app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, 'views'));
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
 
-// Use static files
-app.use(express.static(path.join(__dirname, 'public')));
-
-// Homepage
-app.get('/', (req, res) => {
-  res.render('index', { title: 'Sahara Technology' });
-});
-
-// Start the server
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`Server is running at http://localhost:${PORT}`);
-});
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            cd /home/ec2-user/saharatechno
+            git pull origin main
+            npm install
+            pm2 restart sahara-techno
+            pm2 save
