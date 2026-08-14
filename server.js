@@ -8,16 +8,15 @@ const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
-// Serve static files
+// Use static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Basic test homepage
+// Homepage
 app.get('/', (req, res) => {
-    res.render('index', { title: 'Sahara Technology' });
+  res.render('index', { title: 'Sahara Technology' });
 });
 
-
 // Start the server
-app.listen(PORT, () => {
-    console.log(`Server is running at http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server is running at http://localhost:${PORT}`);
 });
