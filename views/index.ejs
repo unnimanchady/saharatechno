@@ -117,12 +117,12 @@
             <div class="cards-grid">
                 <% 
                 const products = [
-                    { id: '01', title: 'CCTV & SURVEILLANCE', desc: 'High-definition cameras with advanced analytics for complete protection.', icon: 'fa-video', image: 'cctv_surveillance.png' },
-                    { id: '02', title: 'VIDEO RECORDERS', desc: 'Reliable NVR & DVR systems for secure recording and large-scale storage.', icon: 'fa-server', image: 'video_recorders.png' },
-                    { id: '03', title: 'ACCESS CONTROL', desc: 'Smart access control systems for enhanced safety and authorized entry.', icon: 'fa-id-badge', image: 'access_control.png' },
-                    { id: '04', title: 'NETWORK SOLUTIONS', desc: 'High-performance networking solutions for seamless connectivity.', icon: 'fa-network-wired', image: 'network_solutions.png' },
-                    { id: '05', title: 'AUDIO VISUAL', desc: 'Integrated AV solutions for meetings, conferences and digital experiences.', icon: 'fa-photo-video', image: 'audio_visual.png' },
-                    { id: '06', title: 'MAINTENANCE & SUPPORT', desc: '24/7 support for uninterrupted performance and peace of mind.', icon: 'fa-headset', image: 'maintenance_support.png' }
+                    { id: '01', title: 'CCTV & SURVEILLANCE', desc: 'High-definition cameras with advanced analytics for complete protection.', icon: 'fa-video', image: 'cctv_surveillance.png', link: '/cctv-system' },
+                    { id: '02', title: 'VIDEO RECORDERS', desc: 'Reliable NVR & DVR systems for secure recording and large-scale storage.', icon: 'fa-server', image: 'video_recorders.png', link: '/support' },
+                    { id: '03', title: 'ACCESS CONTROL', desc: 'Smart access control systems for enhanced safety and authorized entry.', icon: 'fa-id-badge', image: 'access_control.png', link: '/access-control-system' },
+                    { id: '04', title: 'NETWORK SOLUTIONS', desc: 'High-performance networking solutions for seamless connectivity.', icon: 'fa-network-wired', image: 'network_solutions.png', link: '/structured-cabling-system' },
+                    { id: '05', title: 'AUDIO VISUAL', desc: 'Integrated AV solutions for meetings, conferences and digital experiences.', icon: 'fa-photo-video', image: 'audio_visual.png', link: '/services/audio-visual-solutions' },
+                    { id: '06', title: 'MAINTENANCE & SUPPORT', desc: '24/7 support for uninterrupted performance and peace of mind.', icon: 'fa-headset', image: 'maintenance_support.png', link: '/support' }
                 ];
                 products.forEach(p => { %>
                     <%- include('partials/product-card', { product: p }) %>
@@ -136,10 +136,10 @@
                 <div class="about-content">
                     <div class="section-label">ABOUT US</div>
                     <h2 class="section-title">Your Trusted ICT Partner in UAE</h2>
-                    <p>At Sahara Technology, we are more than just a system integrator — we are your trusted ICT partner, delivering tailored technology solutions that drive growth, efficiency, and innovation.</p>
-                    <p>Based in Abu Dhabi and Dubai, we specialize in IT infrastructure, security systems, networking, cloud solutions, audio-visual integration, and enterprise support.</p>
-                    <p>Our team combines deep industry knowledge with cutting-edge technology to create scalable, secure, and future-ready solutions. Whether it’s a complex infrastructure project, a surveillance system rollout, or a full-stack network design, we listen to your needs and deliver with precision.</p>
-                    <a href="#" class="btn btn-primary mt-4">LEARN MORE ABOUT US <i class="fas fa-arrow-right"></i></a>
+                    <p>Sahara Technology goes beyond traditional system integration by serving as a trusted ICT partner, delivering customized technology solutions that support business growth, operational efficiency, and innovation.</p>
+                    <p>Operating across Abu Dhabi and Dubai, our expertise covers IT infrastructure, security systems, networking, cloud solutions, audio-visual integration, and comprehensive enterprise support.</p>
+                    <p>Combining extensive industry experience with modern technology, our team delivers scalable, secure, and future-ready solutions. From complex infrastructure projects and surveillance deployments to complete network designs, we understand each requirement and execute every solution with precision.</p>
+                    <a href="/about-us" class="btn btn-primary mt-4">LEARN MORE ABOUT US <i class="fas fa-arrow-right"></i></a>
                 </div>
                 <div class="about-image-wrapper">
                     <img src="/assets/sahara-about-us.png" alt="Sahara Technology security and CCTV solutions in Abu Dhabi" class="about-image">

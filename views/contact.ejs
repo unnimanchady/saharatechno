@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <meta name="description" content="Get in touch with Sahara Technology for professional security, networking, ICT and technology solutions across the UAE.">
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <%- include('./partials/header') %>
+
+    <main>
+        <!-- HERO -->
+        <section class="support-hero contact-hero">
+            <div class="container">
+                <div class="section-label contact-hero-label" style="color: var(--primary-orange);">CONTACT SAHARA TECHNOLOGY</div>
+                <h1 class="contact-hero-title" style="font-size: 3rem; margin-bottom: 1rem; font-weight: 700;">Let's Talk About Your Technology Needs</h1>
+                <p class="contact-hero-desc" style="font-size: 1.125rem; color: rgba(255,255,255,0.8); max-width: 800px; margin: 0 auto;">Have a project in mind or need technical assistance? Get in touch with Sahara Technology for professional security, networking, ICT and technology solutions across the UAE.</p>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" style="padding: 5rem 0; background-color: var(--light-bg);">
+            <div class="container contact-grid">
+                
+                <!-- LEFT: CONTACT INFO -->
+                <div class="contact-info">
+                    <div class="contact-cards">
+                        
+                        <!-- Location -->
+                        <div class="contact-card">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="card-details">
+                                <h4>LOCATION</h4>
+                                <p>C106, MBZ-19,<br>Abu Dhabi, UAE</p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="contact-card">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="card-details">
+                                <h4>PHONE</h4>
+                                <p><a href="tel:+97121234567">+971 2 123 4567</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="contact-card">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="card-details">
+                                <h4>EMAIL</h4>
+                                <p><a href="mailto:info@saharatechno.com">info@saharatechno.com</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Website -->
+                        <div class="contact-card">
+                            <div class="icon-wrapper">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="card-details">
+                                <h4>WEBSITE</h4>
+                                <p><a href="https://www.saharatechno.com" target="_blank" rel="noopener">www.saharatechno.com</a></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT: FORM -->
+                <div class="contact-form-wrapper">
+                    <div style="margin-bottom: 2rem;">
+                        <h2 style="font-size: 2rem; font-weight: 700; color: var(--dark-navy); margin-bottom: 0.5rem;">Send Us a Message</h2>
+                        <p style="color: var(--text-muted);">Tell us what you need and our team will get back to you.</p>
+                    </div>
+
+                    <div id="successMessage" class="success-message">
+                        <i class="fas fa-check-circle" style="font-size: 3rem; color: #22c55e; margin-bottom: 1rem;"></i>
+                        <h3 style="margin-bottom: 0.5rem;">Thank You</h3>
+                        <p>Your message has been sent successfully. We will get back to you soon.</p>
+                    </div>
+                    
+                    <form id="contactForm" class="support-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Enter your full name">
+                                <div class="error-message">This field is required.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address">
+                                <div class="error-message">Please enter a valid email address.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="mobile">Phone Number *</label>
+                                <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="Enter your phone number">
+                                <div class="error-message">This field is required.</div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="company">Company Name</label>
+                                <input type="text" id="company" name="company" class="form-control" placeholder="Enter your company name">
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label" for="service">Service Required *</label>
+                                <select id="service" name="service" class="form-control">
+                                    <option value="">Select a service...</option>
+                                    <option value="CCTV System">CCTV System</option>
+                                    <option value="Access Control System">Access Control System</option>
+                                    <option value="Video Conference System">Video Conference System</option>
+                                    <option value="Audio Visual Solutions">Audio Visual Solutions</option>
+                                    <option value="Structured Cabling System">Structured Cabling System</option>
+                                    <option value="Network Security & Firewall">Network Security & Firewall</option>
+                                    <option value="IP & Hybrid PABX">IP & Hybrid PABX</option>
+                                    <option value="Anti-Theft System">Anti-Theft System</option>
+                                    <option value="SMATV System">SMATV System</option>
+                                    <option value="Wireless Networking & Hotspot">Wireless Networking & Hotspot</option>
+                                    <option value="General Enquiry">General Enquiry</option>
+                                    <option value="Technical Support">Technical Support</option>
+                                </select>
+                                <div class="error-message">Please select a service.</div>
+                            </div>
+                            <div class="form-group full-width">
+                                <label class="form-label" for="message">Message *</label>
+                                <textarea id="message" name="message" class="form-control" placeholder="Tell us about your requirements..."></textarea>
+                                <div class="error-message">Please provide a message.</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem;">
+                            <button type="submit" id="submitBtn" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem; width: 100%;">
+                                SEND MESSAGE <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <%- include('./partials/footer') %>
+    
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+
+            // Fields that require validation
+            const requiredFields = ['fullName', 'email', 'mobile', 'service', 'message'];
+
+            // Function to validate email format
+            const isValidEmail = (email) => {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            };
+
+            // Setup real-time validation clearing on input
+            requiredFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', () => {
+                        el.classList.remove('is-invalid');
+                    });
+                }
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                let hasError = false;
+                const formData = {};
+
+                // Validate fields
+                requiredFields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        const val = el.value.trim();
+                        if (!val) {
+                            el.classList.add('is-invalid');
+                            hasError = true;
+                        } else if (id === 'email' && !isValidEmail(val)) {
+                            el.classList.add('is-invalid');
+                            hasError = true;
+                        } else {
+                            el.classList.remove('is-invalid');
+                        }
+                    }
+                });
+
+                if (hasError) {
+                    return; // Stop submission if there are validation errors
+                }
+
+                // Prevent double submission
+                if (submitBtn.disabled) return;
+                
+                submitBtn.disabled = true;
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'SENDING... <i class="fas fa-spinner fa-spin"></i>';
+
+                // Gather all form data
+                Array.from(form.elements).forEach(el => {
+                    if (el.name) {
+                        formData[el.name] = el.value;
+                    }
+                });
+
+                try {
+                    const response = await fetch('/api/contact-message', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        // Show success message and hide form
+                        form.classList.add('hidden');
+                        successMessage.classList.add('show');
+                        
+                        // Scroll to success message gently
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        // Handle server-side error
+                        alert(data.error || 'Something went wrong. Please try again.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                    }
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    alert('A network error occurred. Please try again later.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

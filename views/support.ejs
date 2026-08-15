@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <meta name="description" content="Contact Sahara Technology support for technical assistance, maintenance, installation support and service enquiries across the UAE.">
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .support-hero {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 6rem 1rem;
+            text-align: center;
+        }
+        .support-form-section {
+            background-color: var(--white);
+            padding: 2rem 1rem 5rem 1rem;
+        }
+        .support-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--light-bg);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .support-form-container {
+                padding: 2rem 1.5rem;
+            }
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+        }
+        .form-control {
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-color);
+            transition: border-color 0.3s;
+            background: var(--white);
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        .form-control.is-invalid {
+            border-color: #ef4444;
+        }
+        .form-control.is-invalid + .error-message {
+            display: block;
+        }
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            color: #166534;
+        }
+        .success-message.show {
+            display: block;
+        }
+        .support-form.hidden {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            .support-options-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        @media (max-width: 640px) {
+            .support-options-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <%- include('./partials/header') %>
+
+    <main>
+        <!-- HERO -->
+        <section class="support-hero">
+            <div class="container">
+                <div class="section-label" style="color: var(--primary-orange);">SAHARA TECHNOLOGY SUPPORT</div>
+                <h1 style="font-size: 3rem; margin-bottom: 1rem; font-weight: 700;">Need Technical Support?</h1>
+                <p style="font-size: 1.125rem; color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto 2rem;">Our support team is here to help with your Sahara Technology systems, installations, maintenance and technical requirements.</p>
+                <a href="#callback-form" class="btn btn-primary">REQUEST A CALLBACK <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </section>
+
+        <!-- SUPPORT OPTIONS -->
+        <section class="who-we-are container" style="margin-top: 4rem; margin-bottom: 0;">
+            <div class="text-center" style="margin-bottom: 3rem;">
+                <h2 class="section-title">How Can We Help?</h2>
+            </div>
+            <div class="support-options-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;">
+                <div class="service-card" style="padding: 1.5rem; background: var(--light-bg); border: none; text-align: center;">
+                    <i class="fas fa-tools" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">TECHNICAL SUPPORT</h4>
+                    <p style="font-size: 0.875rem; margin-bottom: 0;">Get assistance with installed systems, equipment and technical issues.</p>
+                </div>
+                <div class="service-card" style="padding: 1.5rem; background: var(--light-bg); border: none; text-align: center;">
+                    <i class="fas fa-cogs" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">SYSTEM MAINTENANCE</h4>
+                    <p style="font-size: 0.875rem; margin-bottom: 0;">Request maintenance or service assistance for your technology systems.</p>
+                </div>
+                <div class="service-card" style="padding: 1.5rem; background: var(--light-bg); border: none; text-align: center;">
+                    <i class="fas fa-hard-hat" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">INSTALLATION SUPPORT</h4>
+                    <p style="font-size: 0.875rem; margin-bottom: 0;">Get help with installation, configuration or system-related requirements.</p>
+                </div>
+                <div class="service-card" style="padding: 1.5rem; background: var(--light-bg); border: none; text-align: center;">
+                    <i class="fas fa-headset" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">GENERAL SUPPORT</h4>
+                    <p style="font-size: 0.875rem; margin-bottom: 0;">Have a question about Sahara Technology services or an existing project?</p>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- CALLBACK FORM -->
+        <section id="callback-form" class="support-form-section">
+            <div class="container text-center" style="margin-bottom: 2rem;">
+                <h2 class="section-title">Request a Support Callback</h2>
+                <p style="color: var(--text-muted);">Tell us briefly about your requirement and our support team will contact you.</p>
+            </div>
+            <div class="support-form-container">
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; color: #22c55e; margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 0.5rem;">Thank You</h3>
+                    <p>Your support request has been received. Our team will contact you shortly.</p>
+                </div>
+                
+                <form id="supportForm" class="support-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Enter your full name">
+                            <div class="error-message">This field is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="companyName">Company Name</label>
+                            <input type="text" id="companyName" name="companyName" class="form-control" placeholder="Enter your company name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address">
+                            <div class="error-message">Please enter a valid email address.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="mobile">Mobile Number *</label>
+                            <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="Enter your mobile number">
+                            <div class="error-message">This field is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="country">Country</label>
+                            <input type="text" id="country" name="country" class="form-control" placeholder="E.g. UAE">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="service">Service / System *</label>
+                            <select id="service" name="service" class="form-control">
+                                <option value="">Select a system...</option>
+                                <option value="CCTV System">CCTV System</option>
+                                <option value="Access Control System">Access Control System</option>
+                                <option value="Video Conference System">Video Conference System</option>
+                                <option value="Audio Visual Solutions">Audio Visual Solutions</option>
+                                <option value="Structured Cabling System">Structured Cabling System</option>
+                                <option value="Network Security & Firewall">Network Security & Firewall</option>
+                                <option value="IP & Hybrid PABX">IP & Hybrid PABX</option>
+                                <option value="Anti-Theft System">Anti-Theft System</option>
+                                <option value="SMATV System">SMATV System</option>
+                                <option value="Wireless Networking & Hotspot">Wireless Networking & Hotspot</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="error-message">Please select a service or system.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="supportType">Support Type *</label>
+                            <select id="supportType" name="supportType" class="form-control">
+                                <option value="">Select support type...</option>
+                                <option value="Technical Issue">Technical Issue</option>
+                                <option value="Maintenance Request">Maintenance Request</option>
+                                <option value="Installation Support">Installation Support</option>
+                                <option value="System Upgrade">System Upgrade</option>
+                                <option value="General Enquiry">General Enquiry</option>
+                            </select>
+                            <div class="error-message">Please select a support type.</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="callbackTime">Preferred Callback Time</label>
+                            <select id="callbackTime" name="callbackTime" class="form-control">
+                                <option value="As soon as possible">As soon as possible</option>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Evening">Evening</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="message">Message / Issue Details *</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Describe your issue or requirement..."></textarea>
+                            <div class="error-message">Please provide details about your issue.</div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" id="submitBtn" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem; width: 100%; max-width: 300px;">
+                            REQUEST A CALLBACK <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">
+                            <i class="fas fa-lock"></i> Your information will only be used to respond to your support request.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- WHY SAHARA SUPPORT -->
+        <section class="why-sahara">
+            <div class="container">
+                <h2 class="section-title text-center">Support You Can Rely On</h2>
+                <div class="why-features" style="justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <div class="why-block" style="text-align: center; flex: 0 1 calc(33% - 1rem); min-width: 150px; padding: 1.5rem;">
+                        <i class="fas fa-users-cog" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                        <h4 style="font-size: 1rem;">Professional Technical Team</h4>
+                    </div>
+                    <div class="why-block" style="text-align: center; flex: 0 1 calc(33% - 1rem); min-width: 150px; padding: 1.5rem;">
+                        <i class="fas fa-bolt" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                        <h4 style="font-size: 1rem;">Responsive Support</h4>
+                    </div>
+                    <div class="why-block" style="text-align: center; flex: 0 1 calc(33% - 1rem); min-width: 150px; padding: 1.5rem;">
+                        <i class="fas fa-brain" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                        <h4 style="font-size: 1rem;">System Knowledge</h4>
+                    </div>
+                    <div class="why-block" style="text-align: center; flex: 0 1 calc(33% - 1rem); min-width: 150px; padding: 1.5rem;">
+                        <i class="fas fa-wrench" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                        <h4 style="font-size: 1rem;">Maintenance Assistance</h4>
+                    </div>
+                    <div class="why-block" style="text-align: center; flex: 0 1 calc(33% - 1rem); min-width: 150px; padding: 1.5rem;">
+                        <i class="fas fa-hammer" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                        <h4 style="font-size: 1rem;">Installation Support</h4>
+                    </div>
+                    <div class="why-block" style="text-align: center; flex: 0 1 calc(33% - 1rem); min-width: 150px; padding: 1.5rem;">
+                        <i class="fas fa-handshake" style="font-size: 2rem; color: var(--primary-orange); margin-bottom: 1rem;"></i>
+                        <h4 style="font-size: 1rem;">Long-Term Service</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="cta-strip" style="background-image: url('/assets/vc_final_cta.png'); background-size: cover; background-position: center; position: relative; padding: 6rem 0;">
+            <div style="position: absolute; inset: 0; background-color: rgba(3, 24, 45, 0.9);"></div>
+            <div class="container cta-content" style="position: relative; z-index: 2;">
+                <div class="cta-text" style="flex-direction: column; align-items: center; text-align: center; width: 100%;">
+                    <div class="cta-large" style="margin-bottom: 1rem; line-height: 1.2;">Need Help With Your System?</div>
+                    <div class="cta-small" style="font-size: 1.125rem; line-height: 1.6; color: rgba(255,255,255,0.8); max-width: 800px;">Whether you need technical assistance, maintenance or guidance, Sahara Technology is ready to help.</div>
+                    <div style="margin-top: 2rem;">
+                        <a href="#callback-form" class="btn btn-primary" style="font-size: 1.1rem; padding: 1rem 2rem;">REQUEST A CALLBACK <i class="fas fa-arrow-down"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <%- include('./partials/footer') %>
+    
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('supportForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+
+            // Fields that require validation
+            const requiredFields = ['fullName', 'email', 'mobile', 'service', 'supportType', 'message'];
+
+            // Function to validate email format
+            const isValidEmail = (email) => {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            };
+
+            // Setup real-time validation clearing on input
+            requiredFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', () => {
+                        el.classList.remove('is-invalid');
+                    });
+                }
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                let hasError = false;
+                const formData = {};
+
+                // Validate fields
+                requiredFields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        const val = el.value.trim();
+                        if (!val) {
+                            el.classList.add('is-invalid');
+                            hasError = true;
+                        } else if (id === 'email' && !isValidEmail(val)) {
+                            el.classList.add('is-invalid');
+                            hasError = true;
+                        } else {
+                            el.classList.remove('is-invalid');
+                        }
+                    }
+                });
+
+                if (hasError) {
+                    return; // Stop submission if there are validation errors
+                }
+
+                // Prevent double submission
+                if (submitBtn.disabled) return;
+                
+                submitBtn.disabled = true;
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = 'SUBMITTING... <i class="fas fa-spinner fa-spin"></i>';
+
+                // Gather all form data
+                Array.from(form.elements).forEach(el => {
+                    if (el.name) {
+                        formData[el.name] = el.value;
+                    }
+                });
+
+                try {
+                    const response = await fetch('/api/support-callback', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        // Show success message and hide form
+                        form.classList.add('hidden');
+                        successMessage.classList.add('show');
+                        
+                        // Scroll to success message gently
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        // Handle server-side error
+                        alert(data.error || 'Something went wrong. Please try again.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalBtnText;
+                    }
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    alert('A network error occurred. Please try again later.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
