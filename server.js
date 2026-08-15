@@ -110,6 +110,15 @@ app.get('/contact-us', (req, res) => {
   res.render('contact', { title: 'Contact Us | Sahara Technology', activePage: 'contact' });
 });
 
+// Legal Pages
+app.get('/privacy-policy', (req, res) => {
+  res.render('privacy', { title: 'Privacy Policy | Sahara Technology', activePage: 'privacy' });
+});
+
+app.get('/terms-conditions', (req, res) => {
+  res.render('terms', { title: 'Terms & Conditions | Sahara Technology', activePage: 'terms' });
+});
+
 // Contact Us API
 app.post('/api/contact-message', (req, res) => {
   const { fullName, email, mobile, company, service, message } = req.body;
