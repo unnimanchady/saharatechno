@@ -11,23 +11,22 @@
                 <li><a href="/" class="<%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a></li>
                 <li><a href="/about-us" class="<%= locals.activePage === 'about' ? 'active' : '' %>">ABOUT US</a></li>
                 <li class="has-dropdown mega-dropdown">
-                    <button type="button" class="services-trigger <%= ['cctv-system', 'video-conference-system', 'audio-visual-solutions', 'access-control-system', 'structured-cabling-system', 'network-security-firewall', 'ip-hybrid-pabx', 'anti-theft-system', 'smatv-system', 'wireless-networking-hotspot'].includes(locals.activePage) ? 'active' : '' %>">SERVICES <i class="fas fa-chevron-down mega-toggle"></i></button>
+                    <button type="button" class="services-trigger <%= ['cctv-system', 'video-conference-system', 'audio-visual-solutions', 'access-control-system', 'structured-cabling-system', 'network-security-firewall', 'ip-hybrid-pabx', 'anti-theft-system', 'wireless-networking-hotspot'].includes(locals.activePage) ? 'active' : '' %>">SERVICES <i class="fas fa-chevron-down mega-toggle"></i></button>
                     <div class="mega-menu">
                         <div class="mega-menu-grid">
                             <div class="mega-column">
                                 <a href="/cctv-system" class="<%= locals.activePage === 'cctv-system' ? 'active-service' : '' %>">CCTV & Surveillance Systems</a>
                                 <a href="/services/video-conference-system" class="<%= locals.activePage === 'video-conference-system' ? 'active-service' : '' %>">Video Conference System</a>
                                 <a href="/services/audio-visual-solutions" class="<%= locals.activePage === 'audio-visual-solutions' ? 'active-service' : '' %>">Audio Visual Solutions</a>
-                                <a href="/access-control-system" class="<%= locals.activePage === 'access-control-system' ? 'active-service' : '' %>">Access Control System</a>
                             </div>
                             <div class="mega-column">
+                                <a href="/access-control-system" class="<%= locals.activePage === 'access-control-system' ? 'active-service' : '' %>">Access Control System</a>
                                 <a href="/structured-cabling-system" class="<%= locals.activePage === 'structured-cabling-system' ? 'active-service' : '' %>">Structured Cabling System</a>
                                 <a href="/network-security-firewall" class="<%= locals.activePage === 'network-security-firewall' ? 'active-service' : '' %>">Network Security & Firewall</a>
-                                <a href="/ip-hybrid-pabx" class="<%= locals.activePage === 'ip-hybrid-pabx' ? 'active-service' : '' %>">IP & Hybrid PABX</a>
                             </div>
                             <div class="mega-column">
+                                <a href="/ip-hybrid-pabx" class="<%= locals.activePage === 'ip-hybrid-pabx' ? 'active-service' : '' %>">IP & Hybrid PABX</a>
                                 <a href="/anti-theft-system" class="<%= locals.activePage === 'anti-theft-system' ? 'active-service' : '' %>">Anti-Theft System</a>
-                                <a href="/smatv-system" class="<%= locals.activePage === 'smatv-system' ? 'active-service' : '' %>">SMATV System</a>
                                 <a href="/wireless-networking-hotspot" class="<%= locals.activePage === 'wireless-networking-hotspot' ? 'active-service' : '' %>">Wireless Networking & Hotspot</a>
                             </div>
                         </div>
