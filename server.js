@@ -1,5 +1,7 @@
+require('dotenv').config();
 const express = require('express');
 const path = require('path');
+const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -120,23 +122,79 @@ app.get('/terms-conditions', (req, res) => {
 });
 
 // Contact Us API
-app.post('/api/contact-message', (req, res) => {
+app.post('/api/contact-message', async (req, res) => {
   const { fullName, email, mobile, company, service, message } = req.body;
   
   if (!fullName || !email || !mobile || !service || !message) {
     return res.status(400).json({ success: false, error: 'Please fill in all required fields.' });
   }
 
-  console.log('--- New Contact Request ---');
-  console.log(`Name: ${fullName}`);
-  console.log(`Email: ${email}`);
-  console.log(`Mobile: ${mobile}`);
-  console.log(`Company: ${company || 'N/A'}`);
-  console.log(`Service: ${service}`);
-  console.log(`Message: ${message}`);
-  console.log('---------------------------');
+  try {
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: process.env.SMTP_PORT || 587,
+      secure: process.env.SMTP_PORT == 465,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+      }
+    });
 
-  return res.json({ success: true, message: 'Your message has been sent successfully. We will get back to you soon.' });
+    const mailOptions = {
+      from: `"Sahara Technology Website" <${process.env.SMTP_USER}>`,
+      to: 'info@saharatechno.com',
+      replyTo: email,
+      subject: 'New Website Enquiry - Sahara Technology',
+      text: `New Contact Us Enquiry\n\nFull Name: ${fullName}\nEmail Address: ${email}\nPhone Number: ${mobile}\nCompany Name: ${company || 'N/A'}\nService Required: ${service}\n\nMessage:\n${message}`
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    console.log(`--- Email successfully sent for enquiry from ${fullName} ---`);
+
+    return res.json({ success: true, message: 'Your message has been sent successfully. We will get back to you soon.' });
+  } catch (error) {
+    console.error('Email sending error:', error);
+    return res.status(500).json({ success: false, error: 'Failed to send message. Please try again later.' });
+  }
+});
+
+// Support Callback API
+app.post('/api/support-callback', async (req, res) => {
+  const { fullName, companyName, email, mobile, country, service, supportType, callbackTime, message } = req.body;
+  
+  if (!fullName || !email || !mobile || !service || !supportType || !message) {
+    return res.status(400).json({ success: false, error: 'Please fill in all required fields.' });
+  }
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: process.env.SMTP_PORT || 587,
+      secure: process.env.SMTP_PORT == 465,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+      }
+    });
+
+    const mailOptions = {
+      from: `"Sahara Technology Website" <${process.env.SMTP_USER}>`,
+      to: 'info@saharatechno.com',
+      replyTo: email,
+      subject: 'New Support Callback Request - Sahara Technology',
+      text: `New Support Callback Request\n\nFull Name: ${fullName}\nCompany Name: ${companyName || 'N/A'}\nEmail Address: ${email}\nMobile Number: ${mobile}\nCountry: ${country || 'N/A'}\nService / System: ${service}\nSupport Type: ${supportType}\nPreferred Callback Time: ${callbackTime || 'N/A'}\n\nMessage / Issue Details:\n${message}`
+    };
+
+    await transporter.sendMail(mailOptions);
+
+    console.log(`--- Support Callback email successfully sent for ${fullName} ---`);
+
+    return res.json({ success: true, message: 'Your support request has been received. Our team will contact you shortly.' });
+  } catch (error) {
+    console.error('Support email sending error:', error);
+    return res.status(500).json({ success: false, error: 'Failed to send support request. Please try again later.' });
+  }
 });
 
 // Start the server

@@ -732,9 +732,10 @@ img {
 }
 
 .footer-logo {
-  height: 40px;
+  width: 140px;
+  height: auto;
+  max-width: 100%;
   margin-bottom: 1.5rem;
-  filter: invert(1) hue-rotate(180deg) brightness(1.2);
 }
 
 .brand-col p {
@@ -999,6 +1000,10 @@ img {
 
 .social-icon.whatsapp {
   background-color: #25D366;
+}
+
+.social-icon.linkedin {
+  background-color: #0077b5;
 }
 
 @media (max-width: 768px) {
