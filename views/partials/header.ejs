@@ -11,13 +11,14 @@
                 <li><a href="/" class="<%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a></li>
                 <li><a href="/about-us" class="<%= locals.activePage === 'about' ? 'active' : '' %>">ABOUT US</a></li>
                 <li class="has-dropdown mega-dropdown">
-                    <button type="button" class="services-trigger <%= ['cctv-system', 'video-conference-system', 'audio-visual-solutions', 'access-control-system', 'structured-cabling-system', 'network-security-firewall', 'ip-hybrid-pabx', 'anti-theft-system', 'wireless-networking-hotspot'].includes(locals.activePage) ? 'active' : '' %>">SERVICES <i class="fas fa-chevron-down mega-toggle"></i></button>
+                    <button type="button" class="services-trigger <%= ['cctv-system', 'video-conference-system', 'audio-visual-solutions', 'public-address-system', 'access-control-system', 'structured-cabling-system', 'network-security-firewall', 'ip-hybrid-pabx', 'anti-theft-system', 'wireless-networking-hotspot'].includes(locals.activePage) ? 'active' : '' %>">SERVICES <i class="fas fa-chevron-down mega-toggle"></i></button>
                     <div class="mega-menu">
                         <div class="mega-menu-grid">
                             <div class="mega-column">
                                 <a href="/cctv-system" class="<%= locals.activePage === 'cctv-system' ? 'active-service' : '' %>">CCTV & Surveillance Systems</a>
                                 <a href="/services/video-conference-system" class="<%= locals.activePage === 'video-conference-system' ? 'active-service' : '' %>">Video Conference System</a>
                                 <a href="/services/audio-visual-solutions" class="<%= locals.activePage === 'audio-visual-solutions' ? 'active-service' : '' %>">Audio Visual Solutions</a>
+                                <a href="/services/public-address-system" class="<%= locals.activePage === 'public-address-system' ? 'active-service' : '' %>">Public Address System</a>
                             </div>
                             <div class="mega-column">
                                 <a href="/access-control-system" class="<%= locals.activePage === 'access-control-system' ? 'active-service' : '' %>">Access Control System</a>
@@ -33,6 +34,7 @@
                     </div>
                 </li>
                 <li><a href="/support" class="<%= locals.activePage === 'support' ? 'active' : '' %>">SUPPORT</a></li>
+                <li><a href="/assets/sahara-profile.pdf" target="_blank" class="<%= locals.activePage === 'download-profile' ? 'active' : '' %>">DOWNLOAD PROFILE</a></li>
                 <li><a href="/contact-us" class="<%= locals.activePage === 'contact' ? 'active' : '' %>">CONTACT US</a></li>
             </ul>
         </nav>

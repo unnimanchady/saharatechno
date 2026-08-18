@@ -38,6 +38,11 @@ app.get('/services/audio-visual-solutions', (req, res) => {
   res.render('services/audio-visual-solutions', { title: 'Audio Visual Solutions in UAE | Sahara Technology', activePage: 'audio-visual-solutions' });
 });
 
+// Public Address System
+app.get('/services/public-address-system', (req, res) => {
+  res.render('services/public-address-system', { title: 'Public Address System in UAE | Sahara Technology', activePage: 'public-address-system' });
+});
+
 // Access Control System
 app.get('/access-control-system', (req, res) => {
   res.render('access-control-system', { title: 'Access Control System in UAE | Sahara Technology', activePage: 'access-control-system' });
